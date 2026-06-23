@@ -1,0 +1,13 @@
+{
+  "name": "trabalho-docker-so",
+  "version": "1.0.0",
+  "description": "Aplicação Node.js para trabalho de Sistemas Operacionais",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "mysql2": "^3.9.1"
+  }
+}

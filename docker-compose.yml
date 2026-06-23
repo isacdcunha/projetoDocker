@@ -1,0 +1,47 @@
+services:
+  app:
+    build: ./app
+    container_name: trabalho-node-app
+    ports:
+      - "3000:3000"
+    environment:
+      ALUNO_NOME: "Isabelle Cunha"
+      DB_HOST: db
+      DB_USER: appuser
+      DB_PASSWORD: apppass
+      DB_NAME: appdb
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - trabalho-net
+    mem_limit: 128m
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: trabalho-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: appdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - trabalho-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+networks:
+  trabalho-net:
+    name: trabalho-net
+    driver: bridge
+
+volumes:
+  mysql-data:
+    name: trabalho-mysql-data
